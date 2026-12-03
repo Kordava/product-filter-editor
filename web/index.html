@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write and check filter expressions against a sample product catalog.">
+  <title>Product Filter Editor</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Product Filter Editor</h1>
+    <div class="workspace">
+      <section class="panel editor-panel" aria-labelledby="filter-label">
+        <h2><label id="filter-label" for="filter">Filter expression</label></h2>
+        <p id="filter-help">Join conditions with <code>AND</code>.</p>
+        <div class="input-frame">
+          <div id="highlight-viewport" aria-hidden="true">
+            <div class="input-text" id="highlight-text"></div>
+          </div>
+          <textarea class="input-text" id="filter" rows="4" spellcheck="false"
+            autocapitalize="off" autocomplete="off" aria-describedby="filter-help field-reference"
+            placeholder='price &lt; 100 AND category = "books"'></textarea>
+        </div>
+        <p id="diagnostic" role="status" hidden></p>
+      </section>
+      <aside class="panel reference" id="field-reference" aria-labelledby="reference-title">
+        <h2 id="reference-title">Available fields</h2>
+        <dl id="fields"></dl>
+      </aside>
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">Sample catalog</h2>
+          <p id="match-count" role="status"></p>
+        </div>
+        <p id="empty" hidden>No products match this filter.</p>
+        <table id="catalog">
+          <thead>
+            <tr>
+              <th scope="col">ID</th><th scope="col">Product</th>
+              <th scope="col">Category</th><th scope="col">Price</th>
+            </tr>
+          </thead>
+          <tbody id="products"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
